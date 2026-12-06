@@ -1,9 +1,9 @@
 package net.tesseracttown.fishingplugin;
 
 import net.fabricmc.api.ModInitializer;
-
+import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.resources.Identifier;
-
+import net.tesseracttown.fishingplugin.loot.ModLootTableModifiers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -16,6 +16,7 @@ public class FishingPlugin implements ModInitializer {
 	@Override
 	public void onInitialize() {
 
+		LootTableEvents.MODIFY.register(ModLootTableModifiers::modifyLootTables);
 	}
 
 	public static Identifier id(String path) {
