@@ -40,43 +40,47 @@ public class ModLootTableModifiers {
             builder.pool(poolBuilder.build());
         }
 
-            // Rare Junk
-        if(BuiltInLootTables.FISHING_JUNK.equals(key)) {
-            LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(1f)) // Drops 100% of the time
-                    .add(LootItem.lootTableItem(Items.GHAST_SPAWN_EGG))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f)).build());
-
-            builder.pool(poolBuilder.build());
-        }
-
-        if(BuiltInLootTables.FISHING_JUNK.equals(key)) {
-            LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(1f)) // Drops 100% of the time
-                    .add(LootItem.lootTableItem(Items.BEDROCK))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f)).build());
-
-            builder.pool(poolBuilder.build());
-        }
-
             //Common Items
         if(BuiltInLootTables.FISHING_FISH.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ConstantValue.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(1f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(1f)) // Drops 50% of the time
                     .add(LootItem.lootTableItem(Items.OAK_WOOD))
+                    .add(LootItem.lootTableItem(Items.PACKED_ICE))
+                    .add(LootItem.lootTableItem(Items.WATER_BUCKET))
+                    .add(LootItem.lootTableItem(Items.COPPER_INGOT))
+                    .add(LootItem.lootTableItem(Items.COBBLESTONE))
+                    .add(LootItem.lootTableItem(Items.MOSSY_COBBLESTONE))
+                    .add(LootItem.lootTableItem(Items.EMERALD))
+                    .add(LootItem.lootTableItem(Items.COBBLESTONE))
                     .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f)).build());
 
             builder.pool(poolBuilder.build());
         }
 
-        if(BuiltInLootTables.FISHING_TREASURE.equals(key)) {
+            //Rare Junk
+        if(BuiltInLootTables.FISHING_JUNK.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ConstantValue.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(1f)) // Drops 100% of the time
-                    .add(LootItem.lootTableItem(Items.TNT))
+                    .when(LootItemRandomChanceCondition.randomChance(0.60f)) // Drops 15% of the time
+                    .add(LootItem.lootTableItem(Items.CHERRY_BOAT))
+                    .add(LootItem.lootTableItem(Items.GHAST_SPAWN_EGG))
+                    .add(LootItem.lootTableItem(Items.SADDLE))
+                    .add(LootItem.lootTableItem(Items.BEDROCK))
+                    .add(LootItem.lootTableItem(Items.DIAMOND))
+                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f)).build());
+
+            builder.pool(poolBuilder.build());
+        }
+
+        if(BuiltInLootTables.FISHING_JUNK.equals(key)) {
+            LootPool.Builder poolBuilder = LootPool.lootPool()
+                    .setRolls(ConstantValue.exactly(1))
+                    .when(LootItemRandomChanceCondition.randomChance(0.40f)) // Drops 100% of the time
+                    .add(LootItem.lootTableItem(Items.COW_SPAWN_EGG))
+                    .add(LootItem.lootTableItem(Items.WHEAT))
+                    .add(LootItem.lootTableItem(Items.STICK))
+                    .add(LootItem.lootTableItem(Items.SAND))
                     .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f)).build());
 
             builder.pool(poolBuilder.build());
@@ -88,39 +92,15 @@ public class ModLootTableModifiers {
                     .setRolls(ConstantValue.exactly(1))
                     .when(LootItemRandomChanceCondition.randomChance(1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(Items.OBSIDIAN))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f)).build());
-
-            builder.pool(poolBuilder.build());
-        }
-
-        if(BuiltInLootTables.FISHING_TREASURE.equals(key)) {
-            LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(Items.ENDER_PEARL))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f)).build());
-
-            builder.pool(poolBuilder.build());
-        }
-
-        if(BuiltInLootTables.FISHING_TREASURE.equals(key)) {
-            LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(Items.BLAZE_SPAWN_EGG))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f)).build());
-
-            builder.pool(poolBuilder.build());
-        }
-
-        if(BuiltInLootTables.FISHING_TREASURE.equals(key)) {
-            LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(Items.BLAZE_ROD))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f)).build());
+                    .add(LootItem.lootTableItem(Items.GOLD_INGOT))
+                    .add(LootItem.lootTableItem(Items.STRING))
+                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 3f)).build());
 
             builder.pool(poolBuilder.build());
         }
+
     }
 }
