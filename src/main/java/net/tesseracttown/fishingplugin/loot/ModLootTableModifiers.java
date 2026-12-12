@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.loot.v3.LootTableSource;
 import net.minecraft.advancements.triggers.SummonedEntityTrigger;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.loot.packs.VanillaFishingLoot;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -16,6 +17,7 @@ import net.minecraft.world.entity.EntityEvent;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -40,20 +42,18 @@ public class ModLootTableModifiers {
             builder.pool(poolBuilder.build());
         }
 
-            //Common Items
+        //Common Items
         if(BuiltInLootTables.FISHING_FISH.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ConstantValue.exactly(1))
                     .when(LootItemRandomChanceCondition.randomChance(1f)) // Drops 50% of the time
-                    .add(LootItem.lootTableItem(Items.OAK_WOOD))
-                    .add(LootItem.lootTableItem(Items.PACKED_ICE))
-                    .add(LootItem.lootTableItem(Items.WATER_BUCKET))
-                    .add(LootItem.lootTableItem(Items.COPPER_INGOT))
-                    .add(LootItem.lootTableItem(Items.COBBLESTONE))
-                    .add(LootItem.lootTableItem(Items.MOSSY_COBBLESTONE))
-                    .add(LootItem.lootTableItem(Items.EMERALD))
-                    .add(LootItem.lootTableItem(Items.COBBLESTONE))
                     .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f)).build());
+
+            for (Block block : BuiltInRegistries.BLOCK) {
+                Item item = block.asItem();
+                if (item == Items.AIR) continue;
+                poolBuilder.add(LootItem.lootTableItem(item));
+            }
 
             builder.pool(poolBuilder.build());
         }
@@ -62,7 +62,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.FISHING_JUNK.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ConstantValue.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.60f)) // Drops 15% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(0.50f)) // Drops 15% of the time
                     .add(LootItem.lootTableItem(Items.CHERRY_BOAT))
                     .add(LootItem.lootTableItem(Items.GHAST_SPAWN_EGG))
                     .add(LootItem.lootTableItem(Items.SADDLE))
@@ -76,7 +76,7 @@ public class ModLootTableModifiers {
         if(BuiltInLootTables.FISHING_JUNK.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ConstantValue.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.40f)) // Drops 100% of the time
+                    .when(LootItemRandomChanceCondition.randomChance(1f)) // Drops 100% of the time
                     .add(LootItem.lootTableItem(Items.COW_SPAWN_EGG))
                     .add(LootItem.lootTableItem(Items.WHEAT))
                     .add(LootItem.lootTableItem(Items.STICK))
