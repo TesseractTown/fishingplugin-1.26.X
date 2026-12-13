@@ -31,23 +31,12 @@ public class ModLootTableModifiers {
     public static void modifyLootTables(ResourceKey<LootTable> key, FabricLootTableBuilder builder
                                         , LootTableSource source, HolderLookup.Provider provider){
 
-        // For Testing Purposes, delete later
-        if (key.identifier().equals(Identifier.withDefaultNamespace("blocks/short_grass"))) {
-            LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1f))
-                    .when(LootItemRandomChanceCondition.randomChance(1f))
-                    .add(LootItem.lootTableItem(Items.WATER_BUCKET))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f)).build());
-
-            builder.pool(poolBuilder.build());
-        }
-
         //Common Items
         if(BuiltInLootTables.FISHING_FISH.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
                     .setRolls(ConstantValue.exactly(1))
                     .when(LootItemRandomChanceCondition.randomChance(1f)) // Drops 50% of the time
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f)).build());
+                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 1f)).build());
 
             for (Block block : BuiltInRegistries.BLOCK) {
                 Item item = block.asItem();
@@ -101,6 +90,9 @@ public class ModLootTableModifiers {
 
             builder.pool(poolBuilder.build());
         }
+
+
+
 
     }
 }
